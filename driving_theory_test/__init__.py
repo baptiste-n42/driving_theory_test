@@ -1,5 +1,6 @@
 import configparser
 import logging
+import os
 
 from datetime import datetime, timedelta
 from flask import Flask, make_response, jsonify, render_template, redirect
@@ -27,12 +28,10 @@ def create_app(*args, **kwargs):
     except (FileNotFoundError, configparser.NoOptionError):
         logging.warning("Configuration file not found. Proceeding with default values.")
 
-    try:
-        # Get the commit hash from github action
-        app.config["COMMIT"] = open("./commit", "r").readline()
-    except FileNotFoundError:
-        logging.warning("No commit hash specified")
-
+    # FLASK_JWT_SECRET_KEY overrides configuration.ini
+    app.config.from_prefixed_env()
+    # GIT_REV is set by Dokku on git deploys
+    app.config["COMMIT"] = os.environ.get("GIT_REV", "unknown")[:7]
 
     jwt = JWTManager(app)
 

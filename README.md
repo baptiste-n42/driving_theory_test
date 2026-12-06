@@ -1,6 +1,8 @@
 # Thailand Driving License Theory Test Simulation (Car & Motorbike)
 
-This app is hosted at: [thaidrivingtest.com](https://thaidrivingtest.com/)
+This app is hosted at: [thaidrivingtest.org](https://thaidrivingtest.org)
+
+ - Formerly `thaidrivingtest.com`
 
 Questions are adapted from the Driving License Requisition Manual issued by the Thailand Department of Land Transport.
 
@@ -27,6 +29,8 @@ Start the App for deployment in prod
     pip install -U .
     gunicorn 'driving_theory_test:create_app()'
 ```
+
+Set `FLASK_JWT_SECRET_KEY` (or `JWT_SECRET_KEY` in `configuration.ini`) in production.
 
 #### Screenshots
 
