@@ -16,3 +16,4 @@ build/
 venv/
 *.iml
 configuration.ini
+.env
